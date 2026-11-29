@@ -52,3 +52,7 @@ For bill results, bill workspace, legislator record, and official card, verify l
 The downloaded portable MCP base schema does not model server extensions, but the [official OpenAI packaging guide](https://developers.openai.com/plugins/build/plugins#configure-mcp-authentication) explicitly documents them. The package declares `extensions.com.openai.auth.type: "none"`. Validation checks that project-specific extension separately and validates the transport projection against the unchanged base schema. No credential headers are present. Anonymous live access passed. Vendored schemas are excluded from the ZIP; portal validation has not run.
 
 `npm run package` writes inspected inventory and SHA-256 to `dist/archive-report.json`. Machine-detectable gaps and manual gates remain separate. No upload, submission, publication, server edit or deployment was performed.
+
+## State-scoped candidate
+
+Requires the companion MCP candidate exposing the nonvisual resolver and state-only data policy. Do not upload or report native card-only success before testing this exact ZIP against that candidate in ChatGPT.

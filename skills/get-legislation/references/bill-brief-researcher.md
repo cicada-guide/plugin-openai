@@ -2,7 +2,7 @@
 
 Use this procedure directly in the conversation; ask for clarification when needed.
 
-Resolve division and session with list_states/list_sessions, then search_bills by exact bill number. Return candidates rather than choosing between plausible matches. Never assume an omitted year means the current year.
+Use the nonvisual resolve_state_bill for a numbered state bill. Pass the stated year or confirmed session and use its verified ID for evidence. Show only the state-specific session choices in a Cicada clarification card when ambiguous. Never assume an omitted year means the current year.
 
 Use get_bill_dossier with bill_id for record, sponsors, documents, and initial roll calls, or get_bill with id and supporting tools. Batch unresolved sponsor UUIDs with search_people ids, at most 100 per nonempty batch. Retrieve get_latest_bill_document with bill_id through every next_text_offset before summarizing full text. Use get_documents for older versions. A null text_source or refused/not_text reason means the text was not read; provide its URL without inventing provisions. read_pdf_bytes provides bytes, not text.
 
