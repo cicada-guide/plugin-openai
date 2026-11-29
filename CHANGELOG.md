@@ -17,7 +17,7 @@ The prepared manifest version is `0.1.0`. It has not been uploaded, submitted, o
 
 ### Changed
 
-- Deliver Cicada Guide research and status responses in cards with empty assistant messages.
+- Present research and status in Cicada Guide cards, without separate ChatGPT-generated UI or duplicate narration. Add a regression check for native ChatGPT turns.
 
 - Shortened the shared legislative skill and worked sequences. Moved the generated schema snapshot into contributor documentation.
 
