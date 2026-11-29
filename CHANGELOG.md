@@ -25,6 +25,8 @@ The prepared manifest version is `0.1.0`. It has not been uploaded, submitted, o
 
 ### Fixed
 
+- Ask for the prefix of a bare bill number and resolve ambiguous legislators without opening a card for each candidate.
+
 - Verify the MCP connection during explicit setup and give host-specific recovery instructions when Cicada Guide tools are unavailable.
 
 - Updated the live check and tool schema snapshot to cover the deployed status card.

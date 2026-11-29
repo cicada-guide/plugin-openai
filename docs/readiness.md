@@ -21,6 +21,8 @@ The public MCP endpoint exposes show_status and its card resource. Live checks r
 
 ## Remaining gates
 
+The bare bill-number and ambiguous namesake cases still need fresh-chat checks with the installed package. Verify that each returns a single clarification card before any bill search or candidate card, respectively.
+
 The installed Codex package appended a written brief after calling the bill card for Alabama HB591. The source skills now require card-only output. Two fresh isolated Codex runs called the bill card and left the final reply empty, but both emitted a skill-use announcement before reading the skill. Moving the card-only rule into discovery metadata did not suppress that announcement. The grader now checks all assistant messages. Native rendering and a turn with no assistant text remain unverified.
 
 The November 6 ChatGPT rehearsal using the visible `cicada.guide` connection failed with a generic internal error, including on retry. The app settings did not expose the endpoint or installed package version. Direct anonymous requests to the packaged endpoint succeeded with the same three diagnostic argument sets for `list_states`, `list_sessions`, and `search_bills`. A filtered Worker tail did not capture a corresponding retry or the direct control, so request arrival remains unverified.
