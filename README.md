@@ -1,6 +1,6 @@
 # Cicada Guide for ChatGPT
 
-Research U.S. state bills, text, sponsors, recorded votes, and legislator contacts using four packaged skills and a hosted MCP service. Version **0.1.0**, intended publisher **Forrest Satterfield**, distribution **United States**, no payments or purchases.
+Research U.S. state bills, text, sponsors, recorded votes, and legislator contacts using two packaged skills and a hosted MCP service. Version **0.1.0**, intended publisher **Forrest Satterfield**, distribution **United States**, no payments or purchases.
 
 **Prepared but not submission-ready.** See [readiness](docs/readiness.md) for host verification, recording, and publisher requirements. This repository does not host a server or duplicate its cards.
 
@@ -8,7 +8,7 @@ Research U.S. state bills, text, sponsors, recorded votes, and legislator contac
 
 - `plugin.json`: Agent Plugins 1.0 identity, listing, review cases, and publication metadata.
 - `mcp.json`: anonymous Streamable HTTP connection named `guide-public`.
-- `skills/`: guided setup, four research workflows, and supporting references.
+- `skills/`: [setup](skills/setup/SKILL.md) for onboarding and connection recovery, and [get-legislation](skills/get-legislation/SKILL.md) for legislative research and its task references.
 - `assets/`: creator-supplied PNG artwork and square 512px PNGs for both themes.
 - `scripts/`, `tests/`, `schemas/`: validation tools, excluded from the upload.
 - `docs/`: submission materials and dated evidence, excluded from the upload.

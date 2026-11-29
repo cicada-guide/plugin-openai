@@ -58,8 +58,8 @@
             {
               "description": "Recorded voting history. Setup: fresh chat with Cicada Guide enabled; public live records, no credentials.",
               "prompt": "How did Alabama Representative Rex Reynolds vote most recently?",
-              "tools_triggered": "search_people, show_person_record, get_person_votes",
-              "expected_behavior": "Verify identity and Alabama seat or vote context, then report latest recorded date, measure, position and tally with coverage limits; display person record. Do not invent within-day order."
+              "tools_triggered": "search_people, get_person_votes, show_official (view: voting_record when advertised) or show_person_record (fallback)",
+              "expected_behavior": "Verify identity and Alabama seat or vote context, then report latest recorded date, measure, position and tally with coverage limits. Display the person record via show_official with view voting_record when the live schema advertises that mode, or via show_person_record otherwise. Do not invent within-day order."
             },
             {
               "description": "Recorded contact details. Setup: fresh chat with Cicada Guide enabled; public live records, no credentials.",

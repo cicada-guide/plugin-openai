@@ -7,7 +7,7 @@ Cicada Guide is a portable instruction package connected to an independently hos
 | Component | Owns | Does not establish |
 | --- | --- | --- |
 | Manifest and MCP configuration | Package identity, listing/review metadata, anonymous endpoint declaration | Installed connection or publisher verification |
-| Setup, four research skills and references | Research procedure, identity/scope checks, defaults, evidence rules, card selection | Data freshness or model compliance before evaluation |
+| Setup and legislation skills with task references | Research procedure, identity/scope checks, defaults, evidence rules, card selection | Data freshness or model compliance before evaluation |
 | Companion OpenAI server | Tool schemas, legislative retrieval, card resources, rate limits, optional telemetry | Correct execution of packaged skills |
 | Host | Tool selection, skill execution, card rendering, conversation context | Submission approval |
 | Contributor tooling | Source checks, contract snapshots, icon rendering, archive integrity | Live ChatGPT rendering or a recorded demo |

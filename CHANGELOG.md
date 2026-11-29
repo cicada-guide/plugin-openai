@@ -17,6 +17,8 @@ The prepared manifest version is `0.1.0`. It has not been uploaded, submitted, o
 
 ### Changed
 
+- Consolidated legislative lookup, bill research, voting records, and contact instructions into one skill with task references. The separate setup skill remains.
+
 - Deliver Cicada Guide research and status responses in cards with empty assistant messages.
 
 - Shortened the shared legislative skill and worked sequences. Moved the generated schema snapshot into contributor documentation.

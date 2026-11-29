@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. [ADR-007](007-card-only-responses.md) supersedes the written-answer requirement.
+Accepted. [ADR-007](007-card-only-responses.md) supersedes the written-answer requirement. [ADR-008](008-consolidate-legislative-research.md) supersedes the four-skill layout.
 
 ## Date
 

@@ -1,6 +1,6 @@
 ---
 name: get-legislation
-description: Use for all Cicada Guide turns, including bill searches, votes, contacts, clarification, unsupported requests, and tool errors. Respond in Cicada Guide cards and leave assistant chat text empty.
+description: Use for Cicada Guide bill lookup and research, recorded votes, legislator contacts, clarifications, tool errors, and unsupported requests such as federal bills, legislator rankings, vote predictions, or address-based lookups. Respond in Cicada Guide cards and leave assistant chat text empty.
 ---
 # Research U.S. state legislation
 
@@ -21,6 +21,8 @@ Display answers only in Cicada Guide cards. Use the matching result card for res
 ## References by task
 
 - Read [Bill brief](references/bill-brief-researcher.md) for substantive research.
+- Read [Recorded votes](references/voting-record.md) for a vote or voting history.
+- Read [Contacts](references/contact-legislator.md) for a legislator’s recorded contact details.
 - Read [Identity procedure](references/legislator-disambiguator.md) when resolving a person.
 - Read [Defaults](references/defaults.md) when applying saved scope or clarifying it. Explicit current scope wins.
 - Read [Governor rules](references/governor-action.md) only for general post-passage rules.

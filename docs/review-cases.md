@@ -19,6 +19,8 @@ Prompt: How did Alabama Representative Rex Reynolds vote most recently?
 
 Expected: Verify identity and Alabama seat or vote context, then report latest recorded date, measure, position and tally with coverage limits; display person record. Do not invent within-day order.
 
+Use `search_people` and `get_person_votes`. Display the voting record with `show_official` when its live schema supports `view: voting_record`. Otherwise use `show_person_record`.
+
 ## Recorded contact details — Not run
 Prompt: How can I contact Alabama Representative Rex Reynolds?
 
