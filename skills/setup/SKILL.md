@@ -1,46 +1,31 @@
 ---
 name: setup
-description: Use when a user runs Cicada Guide setup, asks to connect or check its MCP server, or wants help getting started. For a concrete bill, vote, or contact request with a working connection, proceed directly to that workflow.
+description: Use when a user asks to start using Cicada Guide, connect its MCP server, or check the connection.
 ---
 # Get started with Cicada Guide
 
-## Connect and verify
+## Instructions
 
-Discover the Cicada Guide tools exposed in this conversation before onboarding. Use the host-assigned tool names and live schemas. For an explicit setup or connection check, call `list_states` with the smallest supported read-only request. A successful result verifies the connection in this conversation. For an introduction only, use `show_status` without a separate lookup. If the user already supplied a research task and its tools are available, proceed directly to that task.
+Discover the host's Cicada Guide tools and schemas. If a concrete research task and its tools are available, go straight to the [research skill](../get-legislation/SKILL.md) and use only the relevant guidance. For a requested connection check or explicit setup, call `list_states` with the smallest supported read-only request. Its success verifies the connection in this conversation. For an introduction alone, use `show_status` without a lookup.
 
-If the required tools are missing or the lookup fails, give the recovery step for the current host. Use `show_status` for the setup result if it works. If no status card can be delivered in ChatGPT, leave error display to the host; do not generate replacement UI or chat text. In a non-widget client, support explicit connection troubleshooting with a short text response. If the lookup succeeded but the card failed, report those outcomes separately.
+Cicada Guide provides read-only access to U.S. state legislative records. When no task is given, offer bill lookup by number or topic, a brief with text and votes, or a named legislator's recorded votes or contact details. Ask one concise question about missing information. Reuse supplied scope. Ask for a session only to distinguish bill records. For a suggestion, offer an example prompt. Apply supplied state or session defaults in this conversation, subject to explicit overrides. Keep home addresses private. Apply preferences in this conversation only and avoid writing settings files.
 
-Use status kind `information` for introductions and successful checks, `clarification` for setup questions, and `error` for connection failures. In ChatGPT, do not show any separate generated UI, assistant commentary, or final chat text. End the turn after the final card call succeeds.
+Use `show_status` with kind `information` for introductions or successful checks, `clarification` for questions, and `error` for failures. In ChatGPT, use only Cicada Guide cards. End after the final card succeeds and keep chat text and commentary empty. If cards are unavailable, leave errors to ChatGPT. For explicit troubleshooting in a non-widget client, use short text. Distinguish a successful lookup from a failed card.
 
-- In ChatGPT, enable or reconnect the Cicada Guide plugin and select it in a new chat. If the host supports adding a custom MCP server and the plugin connection is unavailable, use the endpoint below with authentication set to None.
-- In Codex, use the existing plugin connection when it exposes the tools. If it does not, check for an existing Codex MCP entry for this endpoint. If none exists and the user asked you to set up the connection, run the command below when the CLI is available. Otherwise give the command to the user. If the name is already in use for another server, leave that entry in place and use an unused name. If the endpoint is already configured, check that the entry is enabled. Start a new Codex session after configuration and rerun the connection check there.
-- In another MCP host, add or enable a Streamable HTTP server at the endpoint below, then open a session with that server enabled.
+## Troubleshooting
 
-The public endpoint is `https://openai.cicada.guide/mcp`. It requires no API key, OAuth login, or password.
+If tools are missing or the lookup fails, give the applicable recovery step. The public endpoint is `https://openai.cicada.guide/mcp`, with authentication set to None.
+
+- In ChatGPT, enable or reconnect Cicada Guide and select it in a new chat. If the plugin is unavailable and the host supports custom MCP servers, use the endpoint above.
+- In Codex, reuse a working plugin connection or an enabled entry for the endpoint. Check existing entries first. If none matches and setup was requested, run the command if Codex is available, or provide it to the user. If the name belongs to another server, keep that entry and use an unused name. Start a new Codex session.
+- In another host, add or enable the endpoint as a Streamable HTTP server and start a session with it enabled.
 
 ```sh
 codex mcp add guide-public --url https://openai.cicada.guide/mcp
 ```
 
-Saving configuration does not verify the connection. After the host loads the connection, rediscover the tools and retry the failed lookup or resume the supplied task. If the same failure persists, report the failing step and stop retrying until the connection changes. Card rendering is verified only when observed in the host.
+Rediscover tools in the new session and retry the failed lookup or resume the requested task. Configuration alone does not verify the connection. If the same failure persists, report the step and wait for a connection change. Verify rendering by observing it in the host.
 
-## Choose a starting task
+## Examples
 
-Use `show_status` for introductions and setup questions. Reuse any task, state, session, or legislator already supplied in the conversation.
-
-For a new user without a task, briefly explain that Cicada Guide researches U.S. state legislation and recorded legislator information. It reads public records and does not send messages to officials. Offer these starting points in ordinary language:
-
-- Find a bill by number or topic.
-- Understand a bill's text, sponsors, status, and floor votes.
-- Check a named legislator's recorded votes.
-- Find a named legislator's recorded contact details.
-
-Ask one concise question for the missing starting information, such as “Which state and what would you like to research?” Do not demand a bill number for a topic search or a session for a contact lookup. Ask for session/year only when needed to distinguish bill records. If the user wants a suggestion, offer an example prompt rather than choosing a jurisdiction or running unrelated research.
-
-If the user supplies a default state or session, apply it in this conversation and let explicit requests override it. Do not write settings files, collect a home address, or promise that preferences persist into new chats.
-
-## Start the selected task
-
-Read the [shared research rules](../get-legislation/SKILL.md), then follow its reference for the selected task. A simple bill search uses the shared rules directly. Keep references selective and follow live tool definitions.
-
-Use the discovered Cicada Guide tools for the chosen task. If the connection fails, use the recovery steps above. Use Cicada Guide results for legislative facts.
+“Help me get started” → show an introduction card and ask for a state and task without a connection probe.

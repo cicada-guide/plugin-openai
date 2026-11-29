@@ -1,7 +1,5 @@
-# Report recorded votes
+# Recorded votes
 
-1. Ask for name and state when absent; an address or "my representative" cannot be resolved. Apply the [identity procedure](legislator-disambiguator.md). Page search_people, verify jurisdiction through returned seat or vote context, and ask when identity remains ambiguous. Never assign a vote to a matching surname alone.
-2. For history use get_person_votes with people_id and the requested filters. Follow next_cursor; no offset is accepted. State temporal coverage and incomplete pages. For latest votes use the returned chronology and identify same-date ties; do not manufacture intra-day order.
-3. For a specific bill resolve its state/session, retrieve floor roll calls, and obtain recorded positions with the appropriate bill/person filters. Batch unresolved member IDs through search_people. For a chamber split use get_rollcall_breakdown and disclose partial output.
-4. Report recorded date, bill and session, description, position, own roll-call tallies, and returned sources. Missing rows mean no recorded vote in this dataset, not absence or opposition. Do not infer pass/fail from tallies, ideology from positions, or future votes.
-5. For a person’s record, call show_official with the resolved id and view "voting_record" if the live schema advertises view. Otherwise call show_person_record with id. get_rollcall_breakdown provides the roll-call card. Use show_status for requested evidence or limitations the result card cannot display.
+Resolve name and state using the identity procedure. Use `get_person_votes` with `people_id` and requested filters. Follow `next_cursor` and disclose dates covered and gaps. Report recorded date, bill/session, motion, position, tally, and sources. Preserve chronology and same-date ties. A missing row establishes neither absence nor opposition.
+
+Use `show_official` with the verified ID and `view: "voting_record"` if advertised, otherwise `show_person_record`. For one roll call, `get_rollcall_breakdown` supplies its card. Put limitations the card cannot show in `show_status`.

@@ -1,6 +1,12 @@
 # Submission readiness
 
-Status: **prepared but not submission-ready**. Package and public endpoint checked November 6, 2026. Portal observations below are historical.
+Status: **prepared but not submission-ready**. Package and public endpoint checked November 29, 2026. Portal observations below are historical.
+
+## November 29 skill evaluation
+
+- Both skills passed NVIDIA SkillEvaluator Tier 1 and had zero findings in SkillSpector's static and Claude-backed scans. The package keeps its supported frontmatter fields. NVIDIA's optional metadata, formatting, and client-cache advisories remain.
+- Plugin Eval scores rose from 67 to 91 for `get-legislation` and from 86 to 95 for `setup`. Estimated invocation tokens fell from 1,021 to 766 and from 1,156 to 731, respectively. Legislation references fell from 2,857 to 1,195. The trigger warning and excessive budget findings cleared. The remaining budget warnings are for the heavy band. Source review retained the setup recovery, identity and address handling, dossier completeness, pagination, and card-only rules.
+- Package source checks, all 14 tests, and ZIP validation passed. The live protocol check passed on retry after an initial `get_person_votes` timeout. The live tool reference now includes the optional `show_official.view` selector. A dedicated live call verified that `voting_record` returns the resolved person and the view marker. These protocol checks leave the installed ChatGPT review cases unrun.
 
 ## Complete
 
@@ -11,7 +17,7 @@ Status: **prepared but not submission-ready**. Package and public endpoint check
 - Listing, three default prompts, five positive and three negative review cases, release notes, U.S. distribution and no-commerce declaration are stored in `plugin.json`.
 - Live initialization, annotations and all five resources passed. Real bill search/record/dossier/documents/text/rollcalls/breakdown and person/contact/vote/card payload calls passed, including a clarification payload from the newly advertised `show_status` tool. A nonexistent bill returned an empty result. These checks exercise the protocol.
 - Public connector landing/privacy pages, Featurebase help center, and existing terms were inspected. The creator confirmed those terms apply. All four URLs are in the manifest. See [page evidence](evidence/pages.json) and [MCP evidence](evidence/live.json).
-- Live schemas omit analytics arguments. Skills send them only when advertised. No credentials or private account information are packaged.
+- Live schemas omit analytics arguments. The research skill omits optional analytics fields. No credentials or private account information are packaged.
 
 The installed skill uses live tool definitions. The [18-tool schema snapshot](tool-reference.md) supports contributor contract checks.
 

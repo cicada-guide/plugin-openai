@@ -1,10 +1,10 @@
 # Live OpenAI tool reference
 
-Snapshot checked on 2026-11-06T07:48:07.701Z. The endpoint is unversioned; live host definitions take precedence. Analytics fields may appear only when instrumentation is enabled. Send only advertised parameters.
+Snapshot checked on 2026-11-29T10:35:27.046Z. The endpoint is unversioned; live host definitions take precedence. Analytics fields may appear only when instrumentation is enabled. Send only advertised parameters.
 
 ## search_bills
 
-Search legislative bills in the cicada-guide database by bill number, words in the title or document text, subject, status, session, state or sponsor.
+Search legislative bills in the cicada-guide database by bill number, words in the title or document text, subject, status, session, state or sponsor. Use the Cicada results card for choices; when a resolved bill warrants a workspace, use show_bill rather than generated UI.
 
 It matches bills, not votes: a legislator's voting record comes from search_people (the legislator's id), then get_person_votes or show_person_record.
 
@@ -289,22 +289,9 @@ Input schema:
 
 ## show_bill
 
-Display a bill as an interactive card in hosts that support MCP Apps.
+Show an interactive bill workspace for a verified bill ID. This Cicada Guide card is the user-facing response for this step. If it completes the request, end the turn without assistant narration or a separate generated UI.
 
-Use this instead of get_bill when the caller wants to look at a bill rather than have its
-contents read back to them — "show me HB 314", "pull up that bill". Hosts without UI support
-still get the same summary as text, so it is always safe to call.
-
-The card shows headline and summary exactly as passed. They should reflect the bill's text
-(get_latest_bill_document); the card does not fetch or check them.
-
-Returns:
-  An interactive card with the bill number, your headline (tap for the official title), status, the summary,
-  floor votes with party splits, and the bill's documents, plus a plain-text summary for hosts
-  that cannot render it.
-
-Examples:
-  - Show a bill card → id="<uuid from search_bills>", headline="<your headline>", summary="<your summary>"
+Use this for bill details, briefings, sources or votes. The card shows the supplied headline and summary, sponsors, floor votes and documents. Ground headline and summary in the returned evidence; the card displays them without verification. The text result is a fallback for non-widget hosts.
 
 Input schema:
 
@@ -417,14 +404,9 @@ Input schema:
 
 ## show_person_record
 
-Display one resolved state legislator and their recorded-vote history in an interactive workspace. Use an id returned by search_people after resolving any ambiguity.
+Show the interactive voting history and sponsored bills for a verified legislator ID. This Cicada Guide card is the user-facing response for this step. If it completes the request, end the turn without assistant narration or a separate generated UI.
 
-Returns:
-  An interactive record card: the legislator's current seat, their enriched vote history (loaded through get_person_votes, filterable by session, vote and subject), and the bills they sponsored. Hosts without MCP Apps support receive the resolved person and seat as text.
-  The model receives only the person's identity and seat; call get_person_votes to read or summarize votes.
-
-Examples:
-  - Show a resolved legislator → id="<uuid from search_people>"
+The card loads recorded votes via get_person_votes and can filter them by session, vote or subject. The text result contains identity and seat only; use get_person_votes if you need vote data.
 
 Input schema:
 
@@ -447,16 +429,9 @@ Input schema:
 
 ## show_official
 
-Display one elected official as a contact card: their office, state chamber and district, party, and buttons to email, visit their website, or call. Use an id returned by search_people after resolving any ambiguity.
+Show a verified state legislator in the contact or voting record view. This Cicada Guide card is the user-facing response for this step. If it completes the request, end the turn without assistant narration or a separate generated UI.
 
-Use this when the caller wants to know who someone is or how to reach them ("how do I contact my state representative", "show me Senator X"). For how they voted, use show_person_record or get_person_votes instead.
-
-Returns:
-  An interactive contact card, plus the same facts as text for hosts that cannot render it: office title, chamber, state, district, term dates and the election that filled the seat when recorded, party, and whichever of email, phone and website are on record. Contact details and term dates are missing for most officials; say so rather than guessing them.
-  A person who has held more than one seat shows the current one, with the others listed as also held.
-
-Examples:
-  - Contact card for a resolved legislator → id="<uuid from search_people>"
+Use the default contact view for office, district and recorded contact details, or set view="voting_record" for vote history and sponsored bills. Use get_person_votes when you need vote data. Do not infer missing fields. The text result is a fallback for non-widget hosts.
 
 Input schema:
 
@@ -468,6 +443,13 @@ Input schema:
       "type": "string",
       "format": "uuid",
       "description": "Person UUID from search_people"
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "contact",
+        "voting_record"
+      ]
     }
   },
   "required": [
@@ -947,7 +929,7 @@ Input schema:
 
 ## show_status
 
-Displays a clarification, scope limit, recoverable error, or informational response in Cicada Guide.
+Displays a clarification, scope limit, recoverable error, or informational response in Cicada Guide. This Cicada Guide card is the user-facing response for this step. If it completes the request, end the turn without assistant narration or a separate generated UI.
 
 Input schema:
 

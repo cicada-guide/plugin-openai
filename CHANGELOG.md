@@ -17,6 +17,8 @@ The prepared manifest version is `0.1.0`. It has not been uploaded, submitted, o
 
 ### Changed
 
+- Condensed the setup and research instructions, clarified when to invoke them, and rewrote ambiguous scanner matches while preserving the read-only workflows. Tool calls omit optional analytics fields.
+
 - Consolidated legislative lookup, bill research, voting records, and contact instructions into one skill with task references. The separate setup skill remains.
 
 - Present research and status in Cicada Guide cards, without separate ChatGPT-generated UI or duplicate narration. Add a regression check for native ChatGPT turns.
