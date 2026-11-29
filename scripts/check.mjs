@@ -70,7 +70,7 @@ export function checkFiles(files) {
   for (const c of cases.positive) for (const k of ['tools_triggered', 'expected_behavior']) expect(typeof c[k] === 'string' && c[k].trim(), `Invalid positive case ${k}`);
   expect(openai.review.commerce === false && JSON.stringify(openai.publication.countries) === '["US"]' && openai.publication.release_notes.trim(), 'Wrong commerce/publication metadata');
   const skills = paths.filter(p => /^skills\/[^/]+\/SKILL\.md$/.test(p));
-  expect(skills.length === 5, 'Expected five skills');
+  expect(skills.length === 2 && skills.includes('skills/setup/SKILL.md') && skills.includes('skills/get-legislation/SKILL.md'), 'Expected the setup and get-legislation skills');
   const onboarding = openai.onboardingSkill;
   expect(typeof onboarding === 'string' && /^\.\/skills\/[^/]+\/SKILL\.md$/.test(onboarding) && !!files[onboarding.slice(2)], 'Onboarding must reference an included skill');
   const names = new Set();

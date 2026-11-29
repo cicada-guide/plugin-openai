@@ -17,11 +17,15 @@ The prepared manifest version is `0.1.0`. It has not been uploaded, submitted, o
 
 ### Changed
 
+- Consolidated legislative lookup, bill research, voting records, and contact instructions into one skill with task references. The separate setup skill remains.
+
 - Present research and status in Cicada Guide cards, without separate ChatGPT-generated UI or duplicate narration. Add a regression check for native ChatGPT turns.
 
 - Shortened the shared legislative skill and worked sequences. Moved the generated schema snapshot into contributor documentation.
 
 ### Fixed
+
+- Ask for the prefix of a bare bill number and resolve ambiguous legislators without opening a card for each candidate.
 
 - Verify the MCP connection during explicit setup and give host-specific recovery instructions when Cicada Guide tools are unavailable.
 

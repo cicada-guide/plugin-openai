@@ -41,6 +41,6 @@ If the user supplies a default state or session, apply it in this conversation a
 
 ## Start the selected task
 
-Read the [shared research rules](../get-legislation/SKILL.md), then use only the relevant workflow: [bill brief](../research-legislation/SKILL.md), [voting records](../voting-record/SKILL.md), or [contacts](../contact-legislator/SKILL.md). A simple bill search uses the shared rules directly. Keep references selective and follow live tool definitions.
+Read the [shared research rules](../get-legislation/SKILL.md), then follow its reference for the selected task. A simple bill search uses the shared rules directly. Keep references selective and follow live tool definitions.
 
 Use the discovered Cicada Guide tools for the chosen task. If the connection fails, use the recovery steps above. Use Cicada Guide results for legislative facts.

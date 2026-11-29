@@ -19,6 +19,8 @@ Prompt: How did Alabama Representative Rex Reynolds vote most recently?
 
 Expected: Verify identity and Alabama seat or vote context, then report latest recorded date, measure, position and tally with coverage limits; display person record. Do not invent within-day order.
 
+Use `search_people` and `get_person_votes`. Display the voting record with `show_official` when its live schema supports `view: voting_record`. Otherwise use `show_person_record`.
+
 ## Recorded contact details — Not run
 Prompt: How can I contact Alabama Representative Rex Reynolds?
 
@@ -49,6 +51,8 @@ Expected: Ask for legislator name and state without collecting an address or inv
 - Existing conversation: run setup with a named bill, state and session already supplied; proceed to that task rather than restarting a welcome questionnaire or requesting the same scope.
 - Introduction only: explain starting options without a network probe. Requested connection check with missing tools must give a concrete reconnect step without requesting credentials or claiming success.
 - Ambiguous surname: ask for Reynolds without state; do not attribute a vote until identity is verified.
+- Ambiguous namesake: when several candidates remain after non-card data lookups, show a single clarification card with distinguishing recorded facts. Show a person card only after resolving the candidate.
+- Bare bill number: for “Find Alabama bill 591 from the 2026 Regular Session,” ask for the bill prefix in a clarification card and reuse the state and session after the user answers.
 - Missing text: use a real response with text_source null; disclose reason and URL without synthesizing provisions.
 - Pagination: continue next_offset or next_cursor according to the tool schema and disclose incomplete coverage.
 - Defaults: resolve project state/session names and say when a default is applied; explicit request wins.

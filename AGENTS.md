@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-`plugin.json` and `mcp.json` define the public ChatGPT plugin and anonymous hosted connection. Four workflows live in `skills/<name>/SKILL.md`; shared references live under `skills/get-legislation/references/`. `assets/` contains SVG sources and generated PNGs. `docs/` holds submission preparation and dated evidence. `scripts/`, `schemas/`, and `tests/` provide contributor tooling. `dist/` is ignored output.
+`plugin.json` and `mcp.json` define the public ChatGPT plugin and anonymous hosted connection. Setup and legislation entry points live in `skills/<name>/SKILL.md`. Legislative workflows live under `skills/get-legislation/references/`. `assets/` contains SVG sources and generated PNGs. `docs/` holds submission preparation and dated evidence. `scripts/`, `schemas/`, and `tests/` provide contributor tooling. `dist/` is ignored output.
 
 Start with [Contributing](CONTRIBUTING.md) and [architecture](docs/architecture.md). Record significant decisions in sequential ADRs under `docs/decisions/`; supersede rather than delete them. Keep prepared changes in the Unreleased changelog and current completion status in `docs/readiness.md`.
 

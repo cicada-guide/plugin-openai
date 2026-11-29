@@ -12,7 +12,7 @@ Use get_rollcalls for bill floor votes when dossier evidence is insufficient. Us
 
 ## Legislator votes and contacts
 
-Follow the [identity procedure](legislator-disambiguator.md). search_people has no jurisdiction filter. Verify returned seat context before stating district or chamber. Use get_person_votes for voting history and get_person for contact details. Request show_person_record after voting research or show_official after contact lookup. Batch search_people IDs in nonempty groups of at most 100.
+Follow the [identity procedure](legislator-disambiguator.md). search_people has no jurisdiction filter. Verify returned seat context before stating district or chamber. Follow the [voting](voting-record.md) or [contact](contact-legislator.md) workflow for data and card calls. Batch search_people IDs in nonempty groups of at most 100.
 
 ## Cards and follow-ups
 

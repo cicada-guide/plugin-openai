@@ -16,6 +16,7 @@
 - [ADR-005: Plugin onboarding](decisions/005-plugin-onboarding.md).
 - [ADR-006: Separate runtime guidance from the schema snapshot](decisions/006-runtime-reference-packaging.md).
 - [ADR-007: Present Cicada Guide responses in cards](decisions/007-card-only-responses.md).
+- [ADR-008: Consolidate legislative research into one skill](decisions/008-consolidate-legislative-research.md).
 
 ## Submission preparation
 
