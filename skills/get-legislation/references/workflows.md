@@ -2,7 +2,7 @@
 
 ## Find bills and research topics
 
-Resolve division and session IDs. For a numbered bill, use search_bills with bill and the resolved scope. If scope is ambiguous, ask or page through candidates before choosing. For a topic, use a distinctive scoped query or a verified subject. Title terms broaden matches with OR, and search has caps. Describe coverage and avoid claiming exhaustiveness. search_bills provides the results card.
+For a numbered bill and known state, use `resolve_state_bill` without displaying a search card. If one record matches, gather evidence by its returned ID, then finish with `show_bill`. If multiple sessions match, show the returned session choices in a clarification status card. In short follow-ups carry forward only a confirmed state and session. For a topic, use a distinctive scoped query or a verified subject. Title terms broaden matches with OR, and search has caps. Describe coverage and avoid claiming exhaustiveness. `search_bills` supplies the final results card for a topic search.
 
 ## Bill text, sponsorship, and votes
 

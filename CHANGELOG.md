@@ -17,6 +17,8 @@ The prepared manifest version is `0.1.0`. It has not been uploaded, submitted, o
 
 ### Changed
 
+- Resolve exact bills nonvisually within a state and reuse the confirmed session on follow-ups. Topic results still use Cicada search cards.
+
 - Consolidated legislative lookup, bill research, voting records, and contact instructions into one skill with task references. The separate setup skill remains.
 
 - Present research and status in Cicada Guide cards, without separate ChatGPT-generated UI or duplicate narration. Add a regression check for native ChatGPT turns.

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 // surfaces contains one item per visible result surface. Host chrome (loading,
  // menu, attribution) is not assistant commentary or a result surface.
 const knownCards = new Set(['search_bills', 'show_bill', 'show_person_record', 'show_official', 'show_status']);
-export function checkCardOnly(turn, expectedCard) {
+export function checkCardOnly(turn, expectedCard, { single = false } = {}) {
   if (!knownCards.has(expectedCard)) throw new Error('Unrecognized expected Cicada card');
   if (!turn || !Array.isArray(turn.surfaces) || !Array.isArray(turn.commentary) ||
       turn.commentary.some((text) => typeof text !== 'string') || typeof turn.finalText !== 'string') {
@@ -17,6 +17,7 @@ export function checkCardOnly(turn, expectedCard) {
   const isCicada = (surface) => surface?.kind === 'mcp-card' &&
     typeof surface.resourceUri === 'string' && surface.resourceUri.startsWith('ui://cicada-guide/') &&
     knownCards.has(surface.tool);
+  if (single && turn.surfaces.length !== 1) failures.push('Expected exactly one result surface');
   if (turn.surfaces.some((surface) => !isCicada(surface))) failures.push('Unexpected UI outside Cicada Guide');
   if (!turn.surfaces.some((surface) => isCicada(surface) && surface.tool === expectedCard)) {
     failures.push('Missing expected Cicada card: ' + expectedCard);
@@ -29,9 +30,9 @@ export function checkCardOnly(turn, expectedCard) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [, , file, expectedCard] = process.argv;
-  if (!file || !expectedCard) throw new Error('Usage: node scripts/assert-card-only.mjs CAPTURE.json EXPECTED_TOOL');
-  const failures = checkCardOnly(JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')), expectedCard);
+  const [, , file, expectedCard, mode] = process.argv;
+  if (!file || !expectedCard || (mode && mode !== '--single')) throw new Error('Usage: node scripts/assert-card-only.mjs CAPTURE.json EXPECTED_TOOL [--single]');
+  const failures = checkCardOnly(JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')), expectedCard, { single: mode === '--single' });
   if (failures.length) {
     console.error(failures.join('\n'));
     process.exitCode = 1;
