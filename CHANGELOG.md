@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-The prepared manifest version is `0.1.0`. It has not been uploaded, submitted, or published.
+The prepared manifest version is `0.1.2`.
 
 ### Added
 
@@ -17,15 +17,23 @@ The prepared manifest version is `0.1.0`. It has not been uploaded, submitted, o
 
 ### Changed
 
+- Declare mixed MCP authentication with Clerk OAuth for protected research and public access for discovery and the status card.
+
 - Consolidated legislative lookup, bill research, voting records, and contact instructions into one skill with task references. The separate setup skill remains.
 
 - Present research and status in Cicada Guide cards, without separate ChatGPT-generated UI or duplicate narration. Add a regression check for native ChatGPT turns.
 
 - Shortened the shared legislative skill and worked sequences. Moved the generated schema snapshot into contributor documentation.
 
+- Clarified when to use the legislation skill, consolidated overlapping research instructions, and moved setup recovery into a reference loaded when needed.
+
+- Updated the bill-search and default-override review cases to match their expected Cicada cards. Derive the ZIP filename from the manifest version.
+
 ### Fixed
 
 - Ask for the prefix of a bare bill number and resolve ambiguous legislators without opening a card for each candidate.
+
+- Route ideology rankings and vote predictions directly to an unsupported card before research or commentary, including after a successful lookup. Advertise that route in the skill discovery description.
 
 - Verify the MCP connection during explicit setup and give host-specific recovery instructions when Cicada Guide tools are unavailable.
 

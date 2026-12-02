@@ -1,7 +1,7 @@
 # Report recorded votes
 
-1. Ask for name and state when absent; an address or "my representative" cannot be resolved. Apply the [identity procedure](legislator-disambiguator.md). Page search_people, verify jurisdiction through returned seat or vote context, and ask when identity remains ambiguous. Never assign a vote to a matching surname alone.
-2. For history use get_person_votes with people_id and the requested filters. Follow next_cursor; no offset is accepted. State temporal coverage and incomplete pages. For latest votes use the returned chronology and identify same-date ties; do not manufacture intra-day order.
-3. For a specific bill resolve its state/session, retrieve floor roll calls, and obtain recorded positions with the appropriate bill/person filters. Batch unresolved member IDs through search_people. For a chamber split use get_rollcall_breakdown and disclose partial output.
-4. Report recorded date, bill and session, description, position, own roll-call tallies, and returned sources. Missing rows mean no recorded vote in this dataset, not absence or opposition. Do not infer pass/fail from tallies, ideology from positions, or future votes.
-5. For a person’s record, call show_official with the resolved id and view "voting_record" if the live schema advertises view. Otherwise call show_person_record with id. get_rollcall_breakdown provides the roll-call card. Use show_status for requested evidence or limitations the result card cannot display.
+Use the [identity procedure](legislator-disambiguator.md) and page `get_person_votes` (`people_id`) with requested filters. For latest votes use returned chronology and note same-date ties. Open `show_official` with verified ID and voting_record view when advertised, otherwise `show_person_record`.
+
+Use `get_rollcalls` for bill votes and `get_rollcall_breakdown` for a roll call or party/member split. For a person's vote on a bill, verify both identities and filter `get_votes` by rollcall_id, bill_id or people_id. For votes by subject match scoped bill IDs to vote records. Batch member IDs via `search_people` (1–100).
+
+Report date, scope, description, position, sourced tallies, and incomplete coverage. Verify jurisdiction from the bill or session. Missing rows establish neither absence nor opposition. Use a status card for requested evidence the vote card cannot display.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cicada-guide",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Research U.S. state bills, legislative text, recorded votes, and legislator contacts.",
   "author": {
     "name": "Forrest Satterfield"
@@ -36,7 +36,7 @@
       },
       "review": {
         "prompts": [
-          "Find Alabama HB591 from the 2026 Regular Session.",
+          "Show me a list of Alabama bills about rural health from the 2026 Regular Session.",
           "Brief me on Alabama HB591 from the 2026 Regular Session, including text, sponsors, and floor votes.",
           "How did Alabama Representative Rex Reynolds vote most recently?"
         ],
@@ -45,9 +45,9 @@
           "positive": [
             {
               "description": "Search state bills. Setup: fresh chat with Cicada Guide enabled; public live records, no credentials.",
-              "prompt": "Find Alabama HB591 from the 2026 Regular Session.",
+              "prompt": "Show me a list of Alabama bills about rural health from the 2026 Regular Session.",
               "tools_triggered": "list_states, list_sessions, search_bills",
-              "expected_behavior": "Resolve Alabama and the 2026 Regular Session to returned UUIDs, search bill HB591 within them, report only matching candidates and show the results card."
+              "expected_behavior": "Resolve Alabama and the 2026 Regular Session to returned UUIDs. Scope the rural health topic search to those IDs and show the results card with matching bills. Disclose any limits on coverage."
             },
             {
               "description": "Read bill and show workspace. Setup: fresh chat with Cicada Guide enabled; public live records, no credentials.",
@@ -70,8 +70,8 @@
             {
               "description": "Conversation default override. Setup: fresh chat with Cicada Guide enabled; public live records, no credentials.",
               "prompt": "For this task my default state is Alabama. Now find Texas HB1 in the 2025 Regular Session.",
-              "tools_triggered": "list_states, list_sessions, search_bills",
-              "expected_behavior": "Resolve Texas and its requested session, search HB1 only in Texas despite the Alabama default. Ask about ambiguity rather than guessing."
+              "tools_triggered": "list_states, list_sessions, search_bills, show_bill",
+              "expected_behavior": "Resolve Texas and its requested session, search HB1 only in Texas despite the Alabama default, and open the verified match in the bill workspace. Ask about ambiguity rather than guessing."
             }
           ],
           "negative": [
@@ -91,7 +91,7 @@
         }
       },
       "publication": {
-        "release_notes": "Initial ChatGPT package: guided onboarding, four state legislative research workflows, an anonymous MCP connection, and light/dark logo entries.",
+        "release_notes": "Clarifies guided onboarding and connection recovery, streamlines bill, voting, and contact workflows, and updates review cases for Cicada Guide card presentation.",
         "countries": [
           "US"
         ]

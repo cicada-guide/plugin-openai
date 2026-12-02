@@ -6,7 +6,7 @@ Cicada Guide is a portable instruction package connected to an independently hos
 
 | Component | Owns | Does not establish |
 | --- | --- | --- |
-| Manifest and MCP configuration | Package identity, listing/review metadata, anonymous endpoint declaration | Installed connection or publisher verification |
+| Manifest and MCP configuration | Package identity, listing/review metadata, mixed Clerk OAuth declaration | Installed connection or publisher verification |
 | Setup and legislation skills with task references | Research procedure, identity/scope checks, defaults, evidence rules, card selection | Data freshness or model compliance before evaluation |
 | Companion OpenAI server | Tool schemas, legislative retrieval, card resources, rate limits, optional telemetry | Correct execution of packaged skills |
 | Host | Tool selection, skill execution, card rendering, conversation context | Submission approval |
@@ -22,7 +22,7 @@ Defaults come from the conversation or available project instructions. No local 
 
 `scripts/package.mjs` includes only manifests, licensing, skills/references, and assets under `cicada-guide/`. It reopens the ZIP, compares entry names and bytes, and writes the checksum report. Preparation documents and development dependencies remain outside the upload. Documentation-only changes outside that allowlist do not require a new ZIP.
 
-The MCP base schema and documented OpenAI extension are validated separately. See [ADR-003](decisions/003-explicit-anonymous-auth-validation.md) for the rationale and limits.
+The MCP base schema and documented OpenAI extension are validated separately. See [ADR-009](decisions/009-mixed-clerk-oauth.md) for the OAuth decision.
 
 ## Verification boundaries
 

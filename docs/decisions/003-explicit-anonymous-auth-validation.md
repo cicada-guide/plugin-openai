@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Superseded by [ADR-009](009-mixed-clerk-oauth.md).
 
 ## Date
 

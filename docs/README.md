@@ -12,6 +12,7 @@
 - [ADR-001: Portable package and existing server](decisions/001-portable-package-existing-server.md).
 - [ADR-002: Host-independent research workflows](decisions/002-host-independent-research-workflows.md).
 - [ADR-003: Explicit anonymous auth and extension validation](decisions/003-explicit-anonymous-auth-validation.md).
+- [ADR-009: Mixed Clerk OAuth](decisions/009-mixed-clerk-oauth.md).
 - [ADR-004: Selective references and equivalent dossier evidence](decisions/004-selective-references-and-dossier-evidence.md).
 - [ADR-005: Plugin onboarding](decisions/005-plugin-onboarding.md).
 - [ADR-006: Separate runtime guidance from the schema snapshot](decisions/006-runtime-reference-packaging.md).

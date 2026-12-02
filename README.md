@@ -1,19 +1,19 @@
 # Cicada Guide for ChatGPT
 
-Research U.S. state bills, text, sponsors, recorded votes, and legislator contacts using two packaged skills and a hosted MCP service. Version **0.1.0**, intended publisher **Forrest Satterfield**, distribution **United States**, no payments or purchases.
+Research U.S. state bills, text, sponsors, recorded votes, and legislator contacts using two packaged skills and a hosted MCP service. Version **0.1.2**, intended publisher **Forrest Satterfield**, distribution **United States**, no payments or purchases.
 
 **Prepared but not submission-ready.** See [readiness](docs/readiness.md) for host verification, recording, and publisher requirements. This repository does not host a server or duplicate its cards.
 
 ## Structure
 
 - `plugin.json`: Agent Plugins 1.0 identity, listing, review cases, and publication metadata.
-- `mcp.json`: anonymous Streamable HTTP connection named `guide-public`.
+- `mcp.json`: Streamable HTTP connection named `guide-public` with mixed authentication.
 - `skills/`: [setup](skills/setup/SKILL.md) for onboarding and connection recovery, and [get-legislation](skills/get-legislation/SKILL.md) for legislative research and its task references.
 - `assets/`: creator-supplied PNG artwork and square 512px PNGs for both themes.
 - `scripts/`, `tests/`, `schemas/`: validation tools, excluded from the upload.
 - `docs/`: submission materials and dated evidence, excluded from the upload.
 
-The endpoint is `https://openai.cicada.guide/mcp`. Select **No authentication** when connecting. No API key, account, OAuth or authentication headers are needed. Portable configuration explicitly declares `extensions.com.openai.auth.type: "none"`, following the official OpenAI documentation. Live discovery found 17 tools and four card resources on November 2, 2026.
+The endpoint is `https://openai.cicada.guide/mcp`. Tool discovery and the status card work before sign-in. Protected legislative research uses Clerk OAuth. The package declares mixed authentication with CIMD client discovery. If connecting manually, enable OAuth and use the host’s sign-in prompt.
 
 ## Research workflows
 
@@ -41,7 +41,7 @@ node scripts/render-icons.mjs
 npm run package
 ```
 
-`check` validates schemas, skills, links, assets, and listing limits. `test` exercises malformed-package rejection. `check:live` makes read-only public-record requests and writes dated evidence. Page checks inspect published content; icon rendering changes local assets only. `package` creates and reopens `dist/cicada-guide-0.1.0.zip`, checks inventory/bytes, and writes a SHA-256 report. It never uploads or installs anything. `node scripts/check.mjs --submission` also fails for missing required URLs, but manual readiness gates remain separate.
+`check` validates schemas, skills, links, assets, and listing limits. `test` exercises malformed-package rejection. `check:live` checks public access and the OAuth challenge. Set `MCP_OAUTH_ACCESS_TOKEN` in the process environment to also exercise protected research and save evidence. `package` creates and reopens `dist/cicada-guide-<version>.zip`, checks inventory and bytes, and writes a SHA-256 report. `node scripts/check.mjs --submission` also checks for missing required URLs. The portal tracks scans and publisher verification separately.
 
 ## Architecture and contributing
 

@@ -1,12 +1,15 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
-const endpoint = 'https://openai.cicada.guide/mcp';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+const { url: endpoint } = JSON.parse(readFileSync(new URL('../mcp.json', import.meta.url))).mcpServers['guide-public'];
+const accessToken = process.env.MCP_OAUTH_ACCESS_TOKEN?.trim();
 let id = 0, session;
 const evidence = { checkedAt: new Date().toISOString(), endpoint, calls: [] };
-async function rpc(method, params) {
+async function rpc(method, params, { token = accessToken, expectedStatus } = {}) {
   const request = { jsonrpc: '2.0', method, ...(params ? { params } : {}), ...(method.startsWith('notifications/') ? {} : { id: ++id }) };
-  const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', 'MCP-Protocol-Version': '2025-06-18', ...(session ? { 'mcp-session-id': session } : {}) }, body: JSON.stringify(request), signal: AbortSignal.timeout(30000) });
+  const res = await fetch(endpoint, { method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', 'MCP-Protocol-Version': '2025-06-18', ...(session ? { 'mcp-session-id': session } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify(request), signal: AbortSignal.timeout(30000) });
   session = res.headers.get('mcp-session-id') ?? session;
   const body = await res.text();
+  if (expectedStatus === res.status) return res.headers;
+  if (expectedStatus) throw new Error(`${method}: expected HTTP ${expectedStatus}, received ${res.status}`);
   if (!res.ok) throw new Error(`${method}: HTTP ${res.status}: ${body.slice(0, 300)}`);
   if (!body.trim()) return;
   const messages = body.trim().startsWith('{') ? [JSON.parse(body)] : body.split(/\r?\n\r?\n/).map(e => e.split(/\r?\n/).filter(l => l.startsWith('data:')).map(l => l.slice(5).trimStart()).join('\n')).filter(Boolean).map(JSON.parse);
@@ -16,30 +19,47 @@ async function rpc(method, params) {
   evidence.calls.push({ method, params, result: answer.result });
   return answer.result;
 }
-try {
+async function checkConnection() {
   await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'cicada-guide-public-package-check', version: '0.1.0' } });
   await rpc('notifications/initialized');
   const { tools } = await rpc('tools/list');
   const { resources } = await rpc('resources/list');
-  const statusTool = tools.find(tool => tool.name === 'show_status');
-  const expected = statusTool ? [18, 5] : [17, 4];
-  if (tools.length !== expected[0] || resources.length !== expected[1]) throw new Error(`Expected ${expected[0]} tools and ${expected[1]} resources, got ${tools.length}/${resources.length}`);
-  if (statusTool && !resources.some(resource => resource.uri === statusTool._meta?.ui?.resourceUri)) throw new Error('Status card resource missing');
+  const toolsByName = new Map(tools.map(tool => [tool.name, tool]));
+  const cardTools = ['search_bills', 'show_bill', 'show_official', 'show_person_record', 'show_status'];
+  const requiredTools = [
+    ...cardTools, 'list_states', 'list_sessions', 'get_bill', 'get_bill_dossier',
+    'get_documents', 'get_latest_bill_document', 'read_pdf_bytes', 'get_person', 'search_people',
+    'get_rollcalls', 'get_rollcall_breakdown', 'get_votes', 'get_person_votes',
+  ];
+  const missingTools = requiredTools.filter(name => !toolsByName.has(name));
+  if (missingTools.length) throw new Error(`Missing required tools: ${missingTools.join(', ')}`);
+  const resourceUris = new Set(resources.map(resource => resource.uri));
+  for (const name of cardTools) {
+    if (!resourceUris.has(toolsByName.get(name)._meta?.ui?.resourceUri)) throw new Error(`${name}: card resource missing`);
+  }
   for (const t of tools) for (const hint of ['readOnlyHint', 'openWorldHint', 'destructiveHint']) if (typeof t.annotations?.[hint] !== 'boolean') throw new Error(`${t.name}: missing ${hint}`);
-  for (const r of resources) await rpc('resources/read', { uri: r.uri });
   const call = async (name, args = {}) => {
-    const schema = tools.find(t => t.name === name).inputSchema;
+    const schema = toolsByName.get(name).inputSchema;
     if (schema.properties.context) args.context = 'The researcher verifies public state legislative records and checks scoped lookup behavior before preparing a public research plugin package.';
     if (schema.properties.llm_model) args.llm_model = 'unknown';
     const result = await rpc('tools/call', { name, arguments: args });
     if (result.isError || result.content?.some(c => /^Error:|^MCP error/.test(c.text ?? ''))) throw new Error(`${name}: ${JSON.stringify(result).slice(0, 400)}`);
     return result.structuredContent ?? result;
   };
-  if (statusTool) {
-    const message = 'Which state would you like to research?';
-    const status = await call('show_status', { kind: 'clarification', message });
-    if (status.kind !== 'clarification' || status.message !== message) throw new Error('Unexpected status card payload');
-  }
+  const message = 'Which state would you like to research?';
+  const { structuredContent: status } = await rpc('tools/call', { name: 'show_status', arguments: { kind: 'clarification', message } }, { token: null });
+  if (status.kind !== 'clarification' || status.message !== message) throw new Error('Unexpected status card payload');
+  const challenge = await rpc('tools/call', { name: 'list_states', arguments: {} }, { token: null, expectedStatus: 401 });
+  const resource = new URL(endpoint);
+  const metadataUrl = new URL(`/.well-known/oauth-protected-resource${resource.pathname}`, resource.origin);
+  if (/resource_metadata="([^"]+)"/.exec(challenge.get('www-authenticate'))?.[1] !== metadataUrl.href) throw new Error('Unexpected OAuth challenge');
+  const metadata = await fetch(metadataUrl, { redirect: 'error', signal: AbortSignal.timeout(10000) });
+  const { resource: advertisedResource, authorization_servers: issuers } = await metadata.json();
+  if (!metadata.ok || advertisedResource !== endpoint || !issuers?.includes('https://clerk.cicada.guide')) throw new Error('Unexpected Clerk resource metadata');
+  evidence.discovery = { toolNames: tools.map(t => t.name), resources: resources.map(r => r.uri) };
+  if (!accessToken) return 'public-only';
+
+  for (const r of resources) await rpc('resources/read', { uri: r.uri });
   const states = await call('list_states', { response_format: 'json' });
   const state = states.items.find(s => s.name === 'Alabama');
   if (!state) throw new Error('Alabama unavailable');
@@ -68,7 +88,16 @@ try {
   const missing = await call('search_bills', { bill: 'HB999999', division_id: state.id, session_id: sessionRecord.id, response_format: 'json' });
   if (missing.items.length) throw new Error('Unexpected nonexistent bill');
   evidence.smoke = { billId: bill.id, personId: person.id, sessionId: sessionRecord.id, note: 'Protocol/data smoke only; no ChatGPT skill execution or rendering established.' };
-  evidence.discovery = { toolNames: tools.map(t => t.name), resources: resources.map(r => r.uri) };
-  evidence.status = 'passed';
+  return 'passed';
+}
+
+try {
+  evidence.status = await checkConnection();
 } catch (error) { evidence.status = 'failed'; evidence.error = error.message; process.exitCode = 1; }
-finally { mkdirSync('docs/evidence', { recursive: true }); writeFileSync('docs/evidence/live.json', JSON.stringify(evidence, null, 2) + '\n'); console.log(evidence.status, evidence.error ?? ''); }
+finally {
+  if (accessToken && evidence.status === 'passed') {
+    mkdirSync('docs/evidence', { recursive: true });
+    writeFileSync('docs/evidence/live-oauth.json', JSON.stringify(evidence, null, 2) + '\n');
+  }
+  console.log(evidence.status, evidence.error ?? (accessToken ? '' : 'Protected research requires MCP_OAUTH_ACCESS_TOKEN.'));
+}

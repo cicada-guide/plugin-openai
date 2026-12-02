@@ -6,7 +6,7 @@
       "url": "https://openai.cicada.guide/mcp",
       "extensions": {
         "com.openai": {
-          "auth": { "type": "none" }
+          "auth": { "type": "mixed", "client": { "mode": "cimd" } }
         }
       }
     }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Local validation of this plugin's documented OpenAI anonymous MCP extension",
-  "$comment": "Project-specific constraint, not an official OpenAI schema. Source: https://developers.openai.com/plugins/build/plugins#configure-mcp-authentication ; checked 2026-11-02.",
+  "title": "Local validation of this plugin's OpenAI mixed-authentication MCP extension",
+  "$comment": "Project-specific constraints based on https://developers.openai.com/plugins/build/plugins#configure-mcp-authentication, checked 2026-12-01.",
   "type": "object",
   "required": ["com.openai"],
   "additionalProperties": false,
@@ -13,9 +13,17 @@
       "properties": {
         "auth": {
           "type": "object",
-          "required": ["type"],
+          "required": ["type", "client"],
           "additionalProperties": false,
-          "properties": { "type": { "const": "none" } }
+          "properties": {
+            "type": { "const": "mixed" },
+            "client": {
+              "type": "object",
+              "required": ["mode"],
+              "additionalProperties": false,
+              "properties": { "mode": { "const": "cimd" } }
+            }
+          }
         }
       }
     }

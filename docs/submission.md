@@ -10,19 +10,19 @@ Prepared November 2, 2026. **Not submission-ready; no upload performed.**
 - Category: **Education & Research**
 - Countries: **United States** (`US`)
 - Commerce: **No payments or purchases**
-- Version: **0.1.0**
+- Version: **0.1.1**
 - Website: https://cicada.guide
 - Privacy policy: https://cicada.guide/privacy-policy
 
 Research U.S. state legislation with sourced bill briefs, recorded voting histories, and legislator contact details. Explore bill results, bill workspaces, voting records, and contact cards. Read-only public records. Coverage and freshness depend on the available records. Does not cover Congress or identify representatives by address, rank legislators, predict votes, or contact officials.
 
-Release notes: Initial ChatGPT package: guided onboarding, four state legislative research workflows, an anonymous MCP connection, and light/dark logo entries.
+Release notes: Clarifies guided onboarding and connection recovery, streamlines bill, voting, and contact workflows, and updates review cases for Cicada Guide card presentation.
 
 These values, three example prompts, five positive cases and three negative cases are included in the package manifest. No translations are declared. [Review cases](review-cases.md) remain **Not run** in ChatGPT; successful protocol checks do not change that status.
 
 ## Reviewer access
 
-The MCP endpoint is public and anonymous. No service account, API key, payment, or reviewer credential is required. Host access and selecting/installing the exact plugin are still needed. Never add personal ChatGPT credentials to the ZIP. A different cloud plugin with the same name is not a substitute for verifying this version.
+The MCP endpoint supports public tool discovery and the status card. Protected research requires sign-in through Clerk OAuth. Reviewers must select the exact candidate in the host and complete its connection flow. Keep credentials out of the ZIP.
 
 ## Next preparation step: record the demo
 
@@ -38,4 +38,4 @@ No screen-recording tool was identified in the available tool surface. Browser c
 4. Confirm publisher identity and policy/support follow-up items in the readiness report. A published landing page identifying the chosen publisher is still needed.
 5. Only when separately authorized, proceed to portal draft upload, imported-metadata verification, connection checks, required scans and developer attestations. Submission for review and publication remain distinct actions.
 
-The current ZIP is `dist/cicada-guide-0.1.0.zip`. Its allowlist excludes Git metadata, dependencies, credentials, app bindings, compatibility manifests and preparation documents. Keep this checklist and other review notes alongside the ZIP; they do not replace manifest metadata.
+The current ZIP is `dist/cicada-guide-0.1.1.zip`. Its allowlist excludes Git metadata, dependencies, credentials, app bindings, compatibility manifests and preparation documents. Keep the review notes alongside the ZIP.

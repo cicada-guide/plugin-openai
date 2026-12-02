@@ -38,7 +38,8 @@ export function checkFiles(files) {
   const paths = Object.keys(files);
   for (const p of paths) expect(!p.includes('\\') && !p.startsWith('/') && !p.split('/').includes('..') && !/(^|\/)(\.[^/]+|node_modules|dist)(\/|$)/.test(p), `Unsafe archive entry: ${p}`);
   expect(paths.every(p => ['plugin.json', 'mcp.json', 'LICENSE', 'NOTICE'].includes(p) || /^(skills|assets)\//.test(p)), 'Archive contains unrelated files');
-  expect(plugin.name === 'cicada-guide' && plugin.version === '0.1.0', 'Unexpected identity/version');
+  expect(plugin.name === 'cicada-guide', 'Unexpected plugin identity');
+  expect(typeof plugin.version === 'string' && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(plugin.version), 'Expected a numeric major.minor.patch release version');
   const openai = plugin.extensions?.['com.openai'];
   expect(!('apps' in plugin) && !('apps' in openai), 'Public package must not declare apps');
   const ui = openai.interface;
@@ -63,7 +64,7 @@ export function checkFiles(files) {
   expect(servers.length === 1 && servers[0][0] === 'guide-public', 'Expected one guide-public server');
   const server = mcp.mcpServers['guide-public'];
   expect(server.type === 'streamable-http' && server.url === 'https://openai.cicada.guide/mcp', 'Wrong endpoint/transport');
-  expect(!server.headers && server.extensions?.['com.openai']?.auth?.type === 'none', 'Anonymous connection requires explicit auth none and no credential headers');
+  expect(!server.headers, 'Do not package authentication headers');
   const cases = openai.review.test_cases;
   expect(cases.positive.length === 5 && cases.negative.length === 3, 'Expected five positive and three negative cases');
   for (const c of [...cases.positive, ...cases.negative]) for (const k of ['description', 'prompt']) expect(typeof c[k] === 'string' && c[k].trim(), `Invalid case ${k}`);
@@ -96,7 +97,7 @@ export function checkFiles(files) {
   }
   const missing = ['websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL'].filter(k => !ui[k]);
   if (!openai.review.demo_recording_url) missing.push('demo_recording_url');
-  return { failures, submissionGaps: missing };
+  return { failures, submissionGaps: missing, version: plugin.version };
 }
 export function checkSource() {
   const files = Object.fromEntries(packageFiles().map(p => [p, readFileSync(resolve(root, p))]));

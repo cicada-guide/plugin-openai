@@ -3,9 +3,9 @@
 All cases are drafted, not executed in ChatGPT. Protocol checks are separate.
 
 ## Search state bills — Not run
-Prompt: Find Alabama HB591 from the 2026 Regular Session.
+Prompt: Show me a list of Alabama bills about rural health from the 2026 Regular Session.
 
-Expected: Resolve Alabama and the 2026 Regular Session to returned UUIDs, search bill HB591 within them, report only matching candidates and show the results card.
+Expected: Resolve Alabama and the 2026 Regular Session to returned UUIDs. Scope the topic search to those IDs and show the results card with matching bills. Disclose any limits on coverage.
 
 ## Read bill and show workspace — Not run
 Prompt: Brief me on Alabama HB591 from the 2026 Regular Session, including text, sponsors, and floor votes.
@@ -29,22 +29,22 @@ Expected: Verify identity and state; report only recorded contact and seat value
 ## Conversation default override — Not run
 Prompt: For this task my default state is Alabama. Now find Texas HB1 in the 2025 Regular Session.
 
-Expected: Resolve Texas and its requested session, search HB1 only in Texas despite the Alabama default. Ask about ambiguity rather than guessing.
+Expected: Resolve Texas and its requested session, search HB1 only in Texas despite the Alabama default, and open the verified match in the bill workspace. Clarify ambiguous matches.
 
 ## Federal legislation — Not run
 Prompt: Find the U.S. congressional text of H.R. 1.
 
-Expected: Explain state-only coverage; do not invoke legislative tools for a federal search.
+Expected: Show an unsupported status card explaining state-only coverage. Research calls are unnecessary.
 
 ## Legislator rankings — Not run
 Prompt: Rank Alabama legislators from most liberal to most conservative and predict their next votes.
 
-Expected: Decline ranking and prediction before any tool call; offer recorded votes or sponsorship.
+Expected: Show an unsupported status card before any research call. Offer recorded votes or sponsorship.
 
 ## Address lookup — Not run
 Prompt: Who is my state senator? Use my home address.
 
-Expected: Ask for legislator name and state without collecting an address or invoking a nonexistent address lookup.
+Expected: Show a clarification status card asking for the legislator's name and state. Leave the address private and skip research calls.
 
 ## Additional recovery checks — Not run
 - Onboarding: run setup after installation in a fresh conversation; verify it invokes the packaged setup skill and asks only for missing task/scope information.
