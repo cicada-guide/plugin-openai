@@ -46,9 +46,16 @@ async function checkConnection() {
     if (result.isError || result.content?.some(c => /^Error:|^MCP error/.test(c.text ?? ''))) throw new Error(`${name}: ${JSON.stringify(result).slice(0, 400)}`);
     return result.structuredContent ?? result;
   };
-  const message = 'Which state would you like to research?';
-  const { structuredContent: status } = await rpc('tools/call', { name: 'show_status', arguments: { kind: 'clarification', message } }, { token: null });
-  if (status.kind !== 'clarification' || status.message !== message) throw new Error('Unexpected status card payload');
+  const publicStatuses = [
+    { kind: 'clarification', message: 'Which state would you like to research?' },
+    { kind: 'unsupported', message: 'Cicada Guide does not rank legislators or predict votes. You can review recorded votes or sponsorship.' },
+  ];
+  for (const expectedCard of publicStatuses) {
+    const { structuredContent: status } = await rpc('tools/call', { name: 'show_status', arguments: expectedCard }, { token: null });
+    if (status?.kind !== expectedCard.kind || status.message !== expectedCard.message) {
+      throw new Error(`Unexpected public ${expectedCard.kind} status card payload`);
+    }
+  }
   const challenge = await rpc('tools/call', { name: 'list_states', arguments: {} }, { token: null, expectedStatus: 401 });
   const resource = new URL(endpoint);
   const metadataUrl = new URL(`/.well-known/oauth-protected-resource${resource.pathname}`, resource.origin);
