@@ -18,6 +18,7 @@ The prepared manifest version is `0.1.2`.
 ### Changed
 
 - Declare mixed MCP authentication with Clerk OAuth for protected research and public access for discovery and the status card.
+- Resolve exact bills nonvisually within a state and reuse the confirmed session on follow-ups. Topic results still use Cicada search cards.
 
 - Consolidated legislative lookup, bill research, voting records, and contact instructions into one skill with task references. The separate setup skill remains.
 
